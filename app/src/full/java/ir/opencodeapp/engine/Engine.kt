@@ -54,6 +54,25 @@ class Engine(private val ctx: Context, val linux: LinuxEnvironment, private val 
     }
 
     fun restart() { stop(); start() }
+    override fun restartServer() = restart()
+
+    /** Merges into /root/.config/opencode/opencode.json (and config.json if present); a JSONC/unparsable file is left alone. */
+    override fun editGlobalConfig(edit: (kotlinx.serialization.json.JsonObject) -> kotlinx.serialization.json.JsonObject): Boolean {
+        val dir = java.io.File(linux.rootfs, "root/.config/opencode")
+        val files = listOf("opencode.json", "config.json").map { java.io.File(dir, it) }.filter { it.isFile }
+            .ifEmpty { listOf(java.io.File(dir, "opencode.json")) }
+        var ok = false
+        for (f in files) runCatching {
+            val cur = if (f.isFile) ir.opencodeapp.api.OcJson.parseToJsonElement(f.readText()) as kotlinx.serialization.json.JsonObject
+                else kotlinx.serialization.json.JsonObject(mapOf("\$schema" to kotlinx.serialization.json.JsonPrimitive("https://opencode.ai/config.json")))
+            dir.mkdirs()
+            val tmp = java.io.File(dir, f.name + ".tmp")
+            tmp.writeText(ir.opencodeapp.api.CustomProviders.pretty.encodeToString(kotlinx.serialization.json.JsonObject.serializer(), edit(cur)))
+            if (!tmp.renameTo(f)) error("rename failed")
+            ok = true
+        }.onFailure { log("✖ config ${f.name}: $it") }
+        return ok
+    }
 
     private suspend fun runServer() {
         _state.value = ServerState.Starting

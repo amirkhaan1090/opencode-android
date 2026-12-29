@@ -66,6 +66,9 @@ fun ProvidersScreen(app: App, back: () -> Unit) {
     var msg by remember { mutableStateOf<String?>(null) }
     var tick by remember { mutableIntStateOf(0) }
     val dir = "/root/projects"
+    var custom by remember { mutableStateOf<Pair<Boolean, ir.opencodeapp.api.CustomProvider?>?>(null) }
+    custom?.let { (_, p) -> CustomProviderScreen(app, p) { custom = null; tick++ }; return }
+    val customs = remember(tick) { loadCustom(app) }
     LaunchedEffect(tick) { app.hub.run({ msg = it.message }) { connected = it.configProviders(dir).providers } }
     Scaffold(topBar = { SimpleTop(s.providers, back) }, snackbarHost = { msg?.let { Snackbar(Modifier.padding(16.dp)) { Text(it) } } }) { pad ->
         LazyColumn(Modifier.padding(pad).fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -75,6 +78,20 @@ fun ProvidersScreen(app: App, back: () -> Unit) {
                 ListItem(headlineContent = { Text(p.name.ifBlank { p.id }) }, supportingContent = { Text("${p.id} · ${p.models.size} models") },
                     leadingContent = { Icon(Icons.Rounded.CheckCircle, null, tint = MaterialTheme.colorScheme.secondary) },
                     modifier = Modifier.clickable { editing = p })
+            }
+            item {
+                Spacer(Modifier.height(8.dp))
+                Text(if (s.fa) "ارائه‌دهنده‌های سفارشی (سازگار با OpenAI)" else "Custom providers (OpenAI-compatible)", style = MaterialTheme.typography.titleSmall)
+            }
+            items(customs, key = { "x" + it.id }) { p ->
+                ListItem(headlineContent = { Text(p.name.ifBlank { p.id }) },
+                    supportingContent = { Text("${p.id} · ${p.models.size} models · ${p.baseURL}", maxLines = 1) },
+                    leadingContent = { Icon(Icons.Rounded.Tune, null) }, modifier = Modifier.clickable { custom = true to p })
+            }
+            item {
+                OutlinedButton({ custom = true to null }) {
+                    Icon(Icons.Rounded.Add, null); Text(if (s.fa) "افزودن ارائه‌دهنده سفارشی" else "Add custom provider")
+                }
             }
             item {
                 Spacer(Modifier.height(8.dp))

@@ -1,5 +1,5 @@
 // OpenCode Remote (flavor "remote") has its own version line
-val remoteVersion = "0.1.0"
+val remoteVersion = "0.2.0"
 
 plugins {
     id("com.android.application")
@@ -15,8 +15,8 @@ android {
         applicationId = "ir.opencodeapp"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
         // the OpenCode release the app installs inside Linux (keep in sync with engine/OpenCodeRelease.kt)
         buildConfigField("String", "OPENCODE_VERSION", "\"1.19.6\"")
     }
@@ -49,7 +49,7 @@ android {
             dimension = "mode"
             applicationId = "ir.opencode.remote"
             versionName = remoteVersion
-            versionCode = 1
+            versionCode = 2
         }
     }
     compileOptions {

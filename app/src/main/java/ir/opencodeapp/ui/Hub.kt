@@ -29,7 +29,7 @@ import java.util.concurrent.ConcurrentHashMap
  * Live state of every opened project, fed by one `/global/event` stream. After each (re)connect the REST snapshots of
  * open projects are fetched again, so nothing is lost while the stream was down.
  */
-class Hub(private val ctx: Context, private val engine: ServerHost) {
+class Hub(private val ctx: Context, val engine: ServerHost) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val states = ConcurrentHashMap<String, MutableStateFlow<ProjectState>>()
     private var streamJob: Job? = null

@@ -173,6 +173,10 @@ class OpenCodeClient(
     suspend fun config(dir: String): JsonObject = get("/config", dir, JsonObject.serializer())
     suspend fun updateConfig(dir: String, patch: JsonObject): JsonObject =
         call("PATCH", "/config", dir, json(JsonObject.serializer(), patch), JsonObject.serializer())!!
+    /** Global config (~/.config/opencode on the server): persists for every project. */
+    suspend fun globalConfig(): JsonObject = get("/global/config", null, JsonObject.serializer())
+    suspend fun updateGlobalConfig(patch: JsonObject): JsonElement? =
+        call("PATCH", "/global/config", null, json(JsonObject.serializer(), patch), JsonElement.serializer())
     suspend fun configProviders(dir: String): ConfigProviders = get("/config/providers", dir, ConfigProviders.serializer())
     /** The whole models.dev catalogue: several MB, so it is fetched with the long client and only on demand. */
     suspend fun providerCatalog(dir: String): ProviderCatalog = call("GET", "/provider", dir, null, ProviderCatalog.serializer(), long = true)!!
@@ -262,7 +266,7 @@ class OpenCodeClient(
             "get /find/symbol", "get /agent", "get /command", "get /config", "patch /config", "get /config/providers", "get /provider",
             "get /provider/auth", "put /auth/{providerID}", "delete /auth/{providerID}", "get /mcp", "post /mcp", "post /mcp/{name}/connect",
             "post /mcp/{name}/disconnect", "get /lsp", "post /pty", "put /pty/{ptyID}", "delete /pty/{ptyID}", "get /pty/{ptyID}/connect",
-            "get /global/event",
+            "get /global/event", "get /global/config", "patch /global/config", "post /global/dispose", "post /instance/dispose",
         )
     }
 }

@@ -25,6 +25,10 @@ class Prefs(ctx: Context) {
     fun setModel(dir: String, v: String) = p.edit().putString("model:$dir", v).apply()
     fun agent(dir: String): String = p.getString("agent:$dir", "build")!!
     fun setAgent(dir: String, v: String) = p.edit().putString("agent:$dir", v).apply()
+
+    /** Custom (OpenAI-compatible) providers as JSON, without keys (keys live in [SecureKeys]). */
+    fun customProviders(): String = p.getString("customProviders", "[]")!!
+    fun setCustomProviders(v: String) = p.edit().putString("customProviders", v).apply()
 }
 
 /** Provider API keys, encrypted with the Android Keystore (also pushed to the server's /auth on every start). */

@@ -14,4 +14,8 @@ sealed interface ServerState {
 interface ServerHost {
     val state: StateFlow<ServerState>
     fun log(line: String)
+    /** Full app only: edits the server's global opencode.json on disk (merge). false = not possible here (remote). */
+    fun editGlobalConfig(edit: (kotlinx.serialization.json.JsonObject) -> kotlinx.serialization.json.JsonObject): Boolean = false
+    /** Restarts a local server so it re-reads its config; no-op for a remote server. */
+    fun restartServer() {}
 }
