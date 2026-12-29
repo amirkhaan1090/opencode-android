@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Plain http is allowed because the user may point a provider at a local model server on the phone or LAN
+         (Ollama, LM Studio, a self-hosted OpenAI-compatible endpoint); every built-in provider uses https. -->
+    <base-config cleartextTrafficPermitted="true" />
+    <!-- opencode and the preview server run on loopback inside proot -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

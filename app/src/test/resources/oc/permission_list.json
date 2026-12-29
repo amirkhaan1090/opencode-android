@@ -1,0 +1,1 @@
+[{"id":"per_2c061f0fe001t2xLPBiO6621Gg","sessionID":"ses_d3f9e1675ffeK2zuxEX7CnrR04","permission":"bash","patterns":["ls -la"],"metadata":{"command":"ls -la"},"always":["ls *"],"tool":{"messageID":"msg_2c061e9e0001y9XFHHjrppHtd2","callID":"3367200a-7af6-4b55-899a-d788ed1617f1"}}]

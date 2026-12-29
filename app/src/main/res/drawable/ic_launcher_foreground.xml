@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Brand mark: eight-point girih star, saffron to firouzeh, on lapis ink -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M54.00,27.00 L61.44,36.04 L73.09,34.91 L71.96,46.56 L81.00,54.00 L71.96,61.44 L73.09,73.09 L61.44,71.96 L54.00,81.00 L46.56,71.96 L34.91,73.09 L36.04,61.44 L27.00,54.00 L36.04,46.56 L34.91,34.91 L46.56,36.04 Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="27" android:startY="27" android:endX="81" android:endY="81">
+            <item android:offset="0" android:color="#F6B642"/><item android:offset="0.55" android:color="#F08A4B"/><item android:offset="1" android:color="#41CFC6"/></gradient></aapt:attr>
+    </path>
+    <path android:fillColor="#0C1122" android:pathData="M54.00,39.96 L57.93,44.52 L63.93,44.07 L63.48,50.07 L68.04,54.00 L63.48,57.93 L63.93,63.93 L57.93,63.48 L54.00,68.04 L50.07,63.48 L44.07,63.93 L44.52,57.93 L39.96,54.00 L44.52,50.07 L44.07,44.07 L50.07,44.52 Z"/>
+    <path android:pathData="M54,54m-4.32,0a4.32,4.32 0,1 1,8.64,0a4.32,4.32 0,1 1,-8.64,0">
+        <aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="27" android:startY="27" android:endX="81" android:endY="81">
+            <item android:offset="0" android:color="#F6B642"/><item android:offset="0.55" android:color="#F08A4B"/><item android:offset="1" android:color="#41CFC6"/></gradient></aapt:attr>
+    </path>
+</vector>
