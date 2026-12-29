@@ -62,7 +62,7 @@ def main():
         print("up", path)
     for path in remote:
         # never delete CI-fetched native libs that only exist remotely
-        if path not in files and not path.startswith("app/src/main/jniLibs/"):
+        if path not in files and not path.startswith("app/src/full/jniLibs/"):
             tree.append({"path": path, "mode": "100644", "type": "blob", "sha": None})
             print("rm", path)
     if not tree:

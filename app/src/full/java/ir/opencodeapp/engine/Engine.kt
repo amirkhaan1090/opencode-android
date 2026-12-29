@@ -27,24 +27,16 @@ import kotlinx.coroutines.launch
 import java.net.ServerSocket
 import java.security.SecureRandom
 
-/** The `opencode serve` process: one per app, serving every project directory. */
-sealed interface ServerState {
-    data object Stopped : ServerState
-    data object Starting : ServerState
-    data class Running(val client: OpenCodeClient, val version: String, val port: Int) : ServerState
-    data class Failed(val message: String, val detail: String) : ServerState
-}
-
-class Engine(private val ctx: Context, val linux: LinuxEnvironment, private val keys: ir.opencodeapp.data.SecureKeys) {
+class Engine(private val ctx: Context, val linux: LinuxEnvironment, private val keys: ir.opencodeapp.data.SecureKeys) : ServerHost {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val _state = MutableStateFlow<ServerState>(ServerState.Stopped)
-    val state: StateFlow<ServerState> = _state
+    override val state: StateFlow<ServerState> = _state
     private val _logs = MutableStateFlow<List<String>>(emptyList())
     val logs: StateFlow<List<String>> = _logs
     @Volatile private var proc: Process? = null
     private var job: Job? = null
 
-    fun log(line: String) {
+    override fun log(line: String) {
         val l = _logs.value
         _logs.value = (if (l.size > 1500) l.drop(300) else l) + line
     }

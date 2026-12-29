@@ -14,6 +14,9 @@ class App : Application() {
     lateinit var keys: SecureKeys; private set
     lateinit var hub: Hub; private set
 
+    /** Connection links are only used by OpenCode Remote. */
+    fun onLink(@Suppress("UNUSED_PARAMETER") link: String?) {}
+
     override fun onCreate() {
         super.onCreate()
         linux = LinuxEnvironment(this)

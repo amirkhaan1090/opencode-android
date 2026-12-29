@@ -23,6 +23,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         if (Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
         val app = application as App
+        app.onLink(intent?.dataString)
         setContent {
             val lang by app.prefs.lang.collectAsStateWithLifecycle()
             val theme by app.prefs.theme.collectAsStateWithLifecycle()
@@ -36,6 +37,8 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    override fun onNewIntent(intent: android.content.Intent) { super.onNewIntent(intent); (application as App).onLink(intent.dataString) }
 
     override fun onResume() { super.onResume(); (application as App).hub.foreground = true }
     override fun onPause() { super.onPause(); (application as App).hub.foreground = false }

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Fetches Termux's aarch64 proot + its two libs, renames/patches them so Android packages them as
-# native libs (the only place an app may exec binaries from on Android 10+), into app/src/main/jniLibs/arm64-v8a.
+# native libs (the only place an app may exec binaries from on Android 10+), into app/src/full/jniLibs/arm64-v8a.
 set -euo pipefail
-OUT="$(cd "$(dirname "$0")/.." && pwd)/app/src/main/jniLibs/arm64-v8a"
+OUT="$(cd "$(dirname "$0")/.." && pwd)/app/src/full/jniLibs/arm64-v8a"
 BASE=https://packages-cf.termux.dev/apt/termux-main
 WORK=$(mktemp -d); cd "$WORK"
 pip install -q patchelf >/dev/null 2>&1 || true

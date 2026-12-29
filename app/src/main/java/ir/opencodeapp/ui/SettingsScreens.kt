@@ -24,15 +24,13 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ir.opencodeapp.App
 import ir.opencodeapp.api.Provider
-import ir.opencodeapp.engine.ServerState
 
 @Composable
-fun SettingsScreen(app: App, back: () -> Unit, go: (Screen) -> Unit) {
+fun SettingsScreen(app: App, back: () -> Unit, go: (Screen) -> Unit, about: String, extra: @Composable ColumnScope.() -> Unit) {
     val s = LocalStr.current
     val lang by app.prefs.lang.collectAsStateWithLifecycle()
     val theme by app.prefs.theme.collectAsStateWithLifecycle()
     val dynamic by app.prefs.dynamic.collectAsStateWithLifecycle()
-    val server by app.engine.state.collectAsStateWithLifecycle()
     Scaffold(topBar = { SimpleTop(s.settings, back) }) { pad ->
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(s.language, style = MaterialTheme.typography.titleSmall)
@@ -48,35 +46,10 @@ fun SettingsScreen(app: App, back: () -> Unit, go: (Screen) -> Unit) {
                 Text(s.dynamicColor, Modifier.weight(1f).padding(top = 12.dp)); Switch(dynamic, { app.prefs.setDynamic(it) })
             }
             HorizontalDivider()
-            Text(s.engine, style = MaterialTheme.typography.titleSmall)
-            Text(when (val st = server) { is ServerState.Running -> "OpenCode ${st.version} · 127.0.0.1:${st.port}"
-                is ServerState.Failed -> st.message; ServerState.Starting -> s.starting; ServerState.Stopped -> "—" })
-            ListItem(headlineContent = { Text(s.providers) }, leadingContent = { Icon(Icons.Rounded.Key, null) }, modifier = Modifier.clickable { go(Screen.Providers) })
-            ListItem(headlineContent = { Text(s.logs) }, leadingContent = { Icon(Icons.Rounded.Article, null) }, modifier = Modifier.clickable { go(Screen.Logs) })
-            ListItem(headlineContent = { Text(s.restart) }, leadingContent = { Icon(Icons.Rounded.RestartAlt, null) }, modifier = Modifier.clickable { app.engine.restart() })
-            ListItem(headlineContent = { Text(s.reinstall) }, leadingContent = { Icon(Icons.Rounded.Download, null) },
-                modifier = Modifier.clickable { app.engine.stop(); app.linux.reinstallOpenCode() })
+            extra()
             HorizontalDivider()
-            Text("OpenCode Android ${ir.opencodeapp.BuildConfig.VERSION_NAME} · OpenCode © SST/anomalyco (MIT) · proot (GPL-2.0) · Debian · Vazirmatn (OFL)",
+            Text(about,
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
-}
-
-@Composable
-fun LogsScreen(app: App, back: () -> Unit) {
-    val s = LocalStr.current
-    val logs by app.engine.logs.collectAsStateWithLifecycle()
-    val clip = LocalClipboardManager.current
-    val list = rememberLazyListState()
-    LaunchedEffect(logs.size) { if (logs.isNotEmpty()) list.scrollToItem(logs.size - 1) }
-    Scaffold(topBar = { SimpleTop(s.logs, back) { IconButton({ clip.setText(AnnotatedString(logs.joinToString("\n"))) }) { Icon(Icons.Rounded.ContentCopy, s.copy) } } }) { pad ->
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-            SelectionContainer(Modifier.padding(pad)) {
-                LazyColumn(Modifier.fillMaxSize().padding(horizontal = 8.dp), state = list) {
-                    items(logs) { Text(it, fontFamily = FontFamily.Monospace, fontSize = 11.sp, lineHeight = 14.sp) }
-                }
-            }
         }
     }
 }
