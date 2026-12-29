@@ -170,7 +170,7 @@ fun HomeScreen(app: App, go: (Screen) -> Unit) {
             IconButton({ go(Screen.Providers) }) { Icon(Icons.Rounded.Key, s.providers) }
             IconButton({ go(Screen.Settings) }) { Icon(Icons.Rounded.Settings, s.settings) }
         }) },
-        floatingActionButton = { ExtendedFloatingActionButton({ creating = true }, icon = { Icon(Icons.Rounded.Add, null) }, text = { Text(s.newProject) }) },
+        floatingActionButton = { ExtendedFloatingActionButton(onClick = { creating = true }, icon = { Icon(Icons.Rounded.Add, null) }, text = { Text(s.newProject) }) },
     ) { pad ->
         if (projects.isEmpty()) Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.Center) {
             Text(s.noProjects, Modifier.padding(32.dp), textAlign = TextAlign.Center) }

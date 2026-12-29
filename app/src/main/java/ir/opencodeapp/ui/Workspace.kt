@@ -71,7 +71,7 @@ fun WorkspaceScreen(app: App, dir: String, back: () -> Unit, go: (Screen) -> Uni
             } }, navigationIcon = { IconButton(back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, s.back) } },
                 actions = { IconButton({ go(Screen.Providers) }) { Icon(Icons.Rounded.Key, s.providers) } })
         }, floatingActionButton = {
-            if (!wide && selected == null) ExtendedFloatingActionButton(newSession, icon = { Icon(Icons.Rounded.Add, null) }, text = { Text(s.newSession) })
+            if (!wide && selected == null) ExtendedFloatingActionButton(onClick = newSession, icon = { Icon(Icons.Rounded.Add, null) }, text = { Text(s.newSession) })
         }) { pad ->
             val m = Modifier.padding(pad).fillMaxSize()
             if (wide) Row(m) {
